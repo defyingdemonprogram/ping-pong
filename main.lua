@@ -95,6 +95,7 @@ end
 function love.load()
 	local factor = 80
 	love.window.setMode(16*factor, 9*factor)
+	love.window.setTitle("Classic Ping Pong")
 	-- Pick the first Joystick that is GamePad
 	for i, joystick in ipairs(love.joystick.getJoysticks()) do
 		if joystick:isGamepad() then
