@@ -19,9 +19,11 @@ paddle_left_y = 0
 paddle_right_y = 0
 score_right = 0
 score_left = 0
-joystick = nil
 joystick_left = nil
 joystick_right = nil
+collision_sound = nil
+
+score_sound = nil
 
 digits = {
     [0] = {{1, 1, 1},{1, 0, 1},{1, 0, 1},{1, 0, 1},{1, 1, 1}},
@@ -112,6 +114,10 @@ function love.load()
 
 	ball_x = w/2 - BALL_SIZE/2
 	ball_y = h/2 - BALL_SIZE/2
+
+	collision_sound = love.audio.newSource("nutfall.flac", "static")
+	score_sound = love.audio.newSource("stop.flac", "static")
+	
 end
 
 function love.draw()
@@ -156,19 +162,21 @@ function love.update(dt)
 				      paddle_right_x, paddle_right_y, PADDLE_THICKNESS, PADDLE_LENGTH)
 	then
 		ball_dx = -ball_dx
+		love.audio.play(collision_sound)
 	elseif ball_nx < 0 then
 		score_right = score_right + 1
 		ball_x = w/2 - BALL_SIZE/2
 		ball_y = h/2 - BALL_SIZE/2
 		ball_dx = 1
 		ball_dy = 1
-
+		love.audio.play(score_sound)
 	elseif ball_nx + BALL_SIZE >= w then
 		score_left = score_left + 1
 		ball_x = w/2 - BALL_SIZE/2
 		ball_y = h/2 - BALL_SIZE/2
 		ball_dx = -1
 		ball_dy = 1
+		love.audio.play(score_sound)
 	else
 		ball_x = ball_nx
 	end
@@ -176,12 +184,13 @@ function love.update(dt)
 	if 
 		ball_ny < 0 
 		or ball_ny + BALL_SIZE >= h 
-		or check_rects_collision(ball_ny, ball_y, BALL_SIZE, BALL_SIZE,
+		or check_rects_collision(ball_x, ball_ny, BALL_SIZE, BALL_SIZE,
 				      paddle_left_x, paddle_left_y, PADDLE_THICKNESS, PADDLE_LENGTH)
-		or check_rects_collision(ball_ny, ball_y, BALL_SIZE, BALL_SIZE,
+		or check_rects_collision(ball_x, ball_ny, BALL_SIZE, BALL_SIZE,
 				      paddle_right_x, paddle_right_y, PADDLE_THICKNESS, PADDLE_LENGTH)
 		then 
-		ball_dy = -ball_dy
+			ball_dy = -ball_dy
+			love.audio.play(collision_sound)
 	else
 		ball_y = ball_ny
 	end
@@ -193,7 +202,7 @@ function love.update(dt)
 			and not check_rects_collision(ball_x, ball_ny, BALL_SIZE, BALL_SIZE,
 				      paddle_left_x, paddle_left_ny, PADDLE_THICKNESS, PADDLE_LENGTH)
 			then
-			paddle_left_y = paddle_left_ny
+				paddle_left_y = paddle_left_ny
 		end
 	end
 	if love.keyboard.isDown("w") or (joystick_left and joystick_left:isGamepadDown("dpup")) then
@@ -203,7 +212,7 @@ function love.update(dt)
 			and not check_rects_collision(ball_x, ball_ny, BALL_SIZE, BALL_SIZE,
 				      paddle_left_x, paddle_left_ny, PADDLE_THICKNESS, PADDLE_LENGTH)
 			then
-			paddle_left_y = paddle_left_ny
+				paddle_left_y = paddle_left_ny
 		end
 
 	end
