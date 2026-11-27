@@ -141,7 +141,7 @@ function love.draw()
 
 	local paddle_right_x = w - PADDLE_PADDING - PADDLE_THICKNESS
 	love.graphics.rectangle("fill", paddle_right_x, paddle_right_y, PADDLE_THICKNESS, PADDLE_LENGTH)
-	render_number(score_left,  w/2 - 6*DIGIT_SIZE, 2*DIGIT_SIZE)
+	render_number(score_left,  w/2 - 6*DIGIT_SIZE - (count_digits(score_left) - 1)*4*DIGIT_SIZE, 2*DIGIT_SIZE)
 	render_number(score_right, w/2 + 3*DIGIT_SIZE, 2*DIGIT_SIZE)
 
 end
